@@ -77,36 +77,25 @@ cd AsymmetricEncryption
 
 ### 2. Compile the Source Code
 ```bash
-# Compile with standard javac
-javac -d bin src/*.java
-
-# (Optional) Package into executable JAR:
-jar cfe bin/rsa-tool.jar Main -C bin .
+mkdir -p bin
+javac -d bin src/AsymmetricEncryption.java
 ```
 
 ---
 
-## 💻 Usage Examples
+## 💻 Interactive CLI & Live Web Demo
 
-### 1. Generate a New RSA Key Pair
+Launch the interactive CLI utility:
 ```bash
-java -cp bin Main --generate-keys --keysize 2048
+java -cp bin AsymmetricEncryption
 ```
-*Output files generated:*
-- `publicKey.pem` (Public key — share freely with senders)
-- `privateKey.pem` (Private key — keep secret and secure)
+Choose `[encrypt, decrypt, exit]` at the prompt:
+- `encrypt` — Reads an input file path, generates `encrypted_file` using `RSA/ECB/OAEPWithSHA-256AndMGF1Padding`, and writes `public_key` (`X.509`) and `private_key` (`PKCS#8`).
+- `decrypt` — Reads an encrypted file and `private_key` file to produce `decrypted_file`.
 
-### 2. Encrypt a File
-```bash
-java -cp bin Main --encrypt --input confidential.pdf --output confidential.pdf.enc --key publicKey.pem
-```
-*Result:* Creates `confidential.pdf.enc` which cannot be decrypted without the private key.
+**Interactive Browser Demo:** [bini576.github.io/AsymmetricEncryption/demo/](https://bini576.github.io/AsymmetricEncryption/demo/)
 
-### 3. Decrypt the Encrypted File
-```bash
-java -cp bin Main --decrypt --input confidential.pdf.enc --output recovered.pdf --key privateKey.pem
-```
-*Result:* Reconstitutes the original `confidential.pdf` file with perfect integrity.
+![RSA Asymmetric Encryption Tool](docs/images/demo.png)
 
 ---
 

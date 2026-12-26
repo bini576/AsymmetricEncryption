@@ -1,0 +1,13 @@
+.venv/
+venv/
+out/
+bin/
+*.class
+*.iml
+.idea/
+encrypted_file
+decrypted_file
+private_key
+public_key
+.DS_Store
+Thumbs.db
